@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('proje_ekle', function (Blueprint $table) {
             $table->id();
-            $table->integer('proje_kodu')->unique();
+            $table->integer('proje_kodu');
             $table->string('proje_adi');
             $table->string('musteri');
             $table->date('teslim_tarihi');

@@ -57,7 +57,7 @@
                                                 </button>
                                                 <div class="dropdown-menu">
                                                     <a class="dropdown-item" href="{{ route('order.details', $order->id) }}">Proje Detay</a>
-                                                    <a class="dropdown-item" href="">Düzenle</a>
+                                                    <a class="dropdown-item" href="{{ route('order.edit', $order->id) }}">Düzenle</a>
                                                 </div> 
                                             </div>
                                         </td>

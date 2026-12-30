@@ -6,35 +6,33 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
         Schema::table('uruns', function (Blueprint $table) {
-            //
-            $table->string('led_dizilim'); 
-            $table->string('led_adet'); 
-            $table->string('led_alıcı'); 
-            $table->string('kompozit_ral'); 
-            $table->string('arka_celik_not');
-            $table->string('tasiyici_celik_ayak');
-            $table->string('celik_ayak_model');
-            $table->string('tasiyici_celik_not');
+            $table->string('led_dizilim')->nullable();
+            $table->string('led_adet')->nullable();
+            $table->string('led_alici')->nullable();
+            $table->string('kompozit_ral')->nullable();
+            $table->string('arka_celik_not')->nullable();
+            $table->string('tasiyici_celik_ayak')->nullable();
+            $table->string('celik_ayak_model')->nullable();
+            $table->string('tasiyici_celik_not')->nullable();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
         Schema::table('uruns', function (Blueprint $table) {
-            //
+            $table->dropColumn([
+                'led_dizilim',
+                'led_adet',
+                'led_alici',
+                'kompozit_ral',
+                'arka_celik_not',
+                'tasiyici_celik_ayak',
+                'celik_ayak_model',
+                'tasiyici_celik_not',
+            ]);
         });
     }
 };

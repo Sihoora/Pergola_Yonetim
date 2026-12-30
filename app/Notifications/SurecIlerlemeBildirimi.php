@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Models\Project;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -11,39 +12,36 @@ class SurecIlerlemeBildirimi extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    protected $proje;
+    private string $surec;
 
-    public function __construct($proje)
+    public function __construct(private Project $proje)
     {
-        $this->proje = $proje;
+        // Kuyruk gecikirse bildirimde o anki değil, ilerletilen aşama yazsın
+        $this->surec = $proje->surec->value;
     }
 
-    // Bildirimi hangi kanallar aracılığıyla gönderileceğini belirtiyoruz
-    public function via($notifiable)
+    public function via(object $notifiable): array
     {
-        return ['mail', 'database'];
+        return ['database', 'mail'];
     }
 
-    // E-posta bildirimi oluşturma
-    public function toMail($notifiable)
+    public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Proje Süreci İlerletildi')
-            ->line('Projenizin süreci bir sonraki aşamaya ilerletildi: Teknik Çizimler Yapıldı.')
-            ->action('Proje Detayları', url('/dashboard/proje-detay/' . $this->proje->id))  
-            ->line('Proje hakkında daha fazla bilgi almak için yukarıdaki bağlantıya tıklayabilirsiniz.');
+            ->subject("{$this->proje->proje_adi}: {$this->surec}")
+            ->greeting("Merhaba {$notifiable->name},")
+            ->line("{$this->proje->proje_kodu} kodlu \"{$this->proje->proje_adi}\" projesi \"{$this->surec}\" aşamasına geçti.")
+            ->action('Proje Detayları', route('proje.detay', $this->proje))
+            ->line('Bu aşamadaki notları ve dosyaları proje sayfasından takip edebilirsiniz.')
+            ->salutation('Pergola Yönetim Sistemi');
     }
 
-    // Veritabanı bildirimi oluşturma
-    public function toDatabase($notifiable)
+    public function toDatabase(object $notifiable): array
     {
         return [
             'proje_id' => $this->proje->id,
-            'title' => $this->proje->proje_adi . ' - Projenizin süreci "Teknik Çizim" aşamasına ilerletildi.',
-            'message' => "'{$this->proje->proje_adi}' projenizin süreci Teknik Çizimler Yapıldı aşamasına ilerletildi.",
-            'url' => url('/dashboard/proje-detay/' . $this->proje->id),
-            'created_at' => now(),
-            'read_at' => null
+            'title' => "{$this->proje->proje_adi} projesi \"{$this->surec}\" aşamasına geçti.",
+            'url' => route('proje.detay', $this->proje, absolute: false),
         ];
     }
 }

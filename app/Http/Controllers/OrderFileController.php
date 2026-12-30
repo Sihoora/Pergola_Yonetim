@@ -2,101 +2,46 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\OrderFile;
+use App\Enums\SiparisDosyaTuru;
 use App\Models\Order;
-use Illuminate\Support\Facades\Storage;
-use Exception;
-
+use App\Models\OrderFile;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class OrderFileController extends Controller
 {
-       // Dosya yükleme metodu
-       public function upload(Request $request)
-       {
-           // Dosya yükleme doğrulama kuralları
-           $request->validate([
-               'file' => 'required|file|mimes:pdf,png,jpg,jpeg,doc,docx,xlsx,txt|max:8192',
-               'order_id' => 'required|exists:orders,id',
-               'file_type' => 'required|string|max:255',
-           ]);
-       
-           $file = $request->file('file');
-           $filename = $file->getClientOriginalName();
-       
-           // Dosyayı public diskinde 'order_files' klasörüne yükle
-           $path = $file->store('order_files');
-           
-       
-           // Veritabanına 'order_files/filename' formatında yolu kaydet
-           $orderFile = new OrderFile();
-           $orderFile->order_id = $request->order_id;
-           $orderFile->file_path = $path; // `order_files/filename` şeklinde kaydedilir
-           $orderFile->file_type = $request->file_type;
-           $orderFile->file_name = $filename;
-           $orderFile->save();
+    public function upload(Request $request, Order $order)
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'extensions:pdf,png,jpg,jpeg,doc,docx,xlsx,txt', 'max:8192'],
+            'file_type' => ['required', Rule::enum(SiparisDosyaTuru::class)],
+        ]);
 
+        $dosya = $request->file('file');
 
-       
-           return redirect()->back()->with('success', 'Dosya başarıyla yüklendi.');
-       }
+        $order->order_files()->create([
+            'file_type' => $request->input('file_type'),
+            'file_path' => $dosya->store('order_files'),
+            'file_name' => $dosya->getClientOriginalName(),
+        ]);
 
-       
-       public function preview($id)
-       {
-           $file = OrderFile::findOrFail($id);
-           $path = storage_path('app/' . $file->file_path);
-       
-           if (!file_exists($path)) {
-               abort(404);
-           }
-       
-           return response()->file($path);
-       }
+        return back()->with('success', 'Dosya başarıyla yüklendi.');
+    }
 
-       public function showFile($filename)
-       {
-           // Tam dosya yolunu tanımla
-           $path = storage_path('app/order_files/' . $filename);
-       
-           // Eğer dosya mevcut değilse hata döndür
-           if (!file_exists($path)) {
-               abort(404, 'Dosya bulunamadı.');
-           }
-       
-           // Dosya tipini dinamik olarak ayarla
-           $mimeType = mime_content_type($path);
-       
-           // Dosyayı doğru MIME türü ile döndür
-           return response()->file($path, [
-               'Content-Type' => $mimeType,
-           ]);
-       }
-       
+    public function download(OrderFile $dosya)
+    {
+        return $dosya->indir();
+    }
 
-       
-   
-       // Dosyaları listeleme metodu
-       public function getFiles($orderId)
-       {
-           $files = OrderFile::where('order_id', $orderId)->get();
-           return view('admin.include.orders.order_detail', compact('files'));
-       }
-   
-       // Dosya indirme metodu
-       public function download($id)
-       {
-           $file = OrderFile::findOrFail($id);
-           return Storage::download($file->file_path, $file->file_name);
-       }
+    public function preview(OrderFile $dosya)
+    {
+        return $dosya->onizle();
+    }
 
-       // Dosya silme metodu
-       public function delete($id)
-       {
-           $file = OrderFile::findOrFail($id);
-           Storage::delete($file->file_path);
-           $file->delete();
-   
-           return redirect()->back()->with('success', 'Dosya başarıyla silindi.');
-       }
+    public function delete(OrderFile $dosya)
+    {
+        $dosya->delete();
+
+        return back()->with('success', 'Dosya başarıyla silindi.');
+    }
 }

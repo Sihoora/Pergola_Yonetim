@@ -2,29 +2,35 @@
 
 namespace App\Http\Controllers;
 
+use App\Notifications\MentionNotification;
+use App\Notifications\SurecIlerlemeBildirimi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
-    public function markAsRead($id)
+    /**
+     * Bildirimi okundu yapar ve ilgili sayfayı açar.
+     */
+    public function ac(Request $request, string $id)
     {
-        $notification = Auth::user()
-            ->notifications
-            ->where('id', $id)
-            ->first();
+        $bildirim = $request->user()->notifications()->findOrFail($id);
+        $bildirim->markAsRead();
 
-        if ($notification) {
-            $notification->markAsRead();
-            return response()->json(['success' => true]);
-        }
-
-        return response()->json(['success' => false], 404);
+        return redirect($bildirim->data['url'] ?? route('dashboard'));
     }
 
-    public function markAllAsRead()
+    public function markAllAsRead(Request $request)
     {
-        Auth::user()->unreadNotifications->markAsRead();
-        return response()->json(['success' => true]);
+        $tur = match ($request->input('tur')) {
+            'surec' => SurecIlerlemeBildirimi::class,
+            'bahsedilme' => MentionNotification::class,
+            default => null,
+        };
+
+        $request->user()->unreadNotifications()
+            ->when($tur, fn ($sorgu) => $sorgu->where('type', $tur))
+            ->update(['read_at' => now()]);
+
+        return back();
     }
 }

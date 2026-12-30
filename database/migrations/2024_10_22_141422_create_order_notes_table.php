@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('note');
             $table->boolean('checked')->default(false);
             $table->timestamps();
-        
+
             $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');
         });
     }

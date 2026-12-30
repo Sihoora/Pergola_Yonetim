@@ -6,26 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
         Schema::table('project_notes', function (Blueprint $table) {
-            $table->boolean('is_order_note')->default(false); // Sipariş notu olup olmadığını belirten sütun
+            $table->boolean('is_order_note')->default(false);
         });
     }
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+
+    public function down(): void
     {
         Schema::table('project_notes', function (Blueprint $table) {
-            //
+            $table->dropColumn('is_order_note');
         });
     }
 };

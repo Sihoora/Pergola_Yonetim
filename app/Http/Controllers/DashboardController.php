@@ -2,30 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Enums\ProjeDurumu;
 use App\Models\Project;
-use App\Controllers\ProjectController;
-
+use App\Notifications\MentionNotification;
+use App\Notifications\SurecIlerlemeBildirimi;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    
-    public function home()
+    public function home(Request $request)
     {
-        $projeler = Project::all();
-        $notifications = auth()->user()->notifications;
-        $devamEdenProjeSayisi = Project::where('durum', 'ÜRETİMİ DEVAM EDEN PROJELER')->count();
-        $bekletilenProjeSayisi = Project::where('durum', 'BEKLETİLEN PROJELER')->count();
-        $sevkeHazirProjeSayisi = Project::where('durum', 'SEVK İÇİN HAZIR PROJELER')->count();
-        $sevkEdilmisProjeSayisi = Project::where('durum', 'SEVK EDİLMİŞ PROJELER')->count();
-        
-        $toplamProjeSayisi = Project::count(); // Toplam proje sayısı
-    
-        return view('admin.include.home', compact('devamEdenProjeSayisi', 'bekletilenProjeSayisi', 'sevkeHazirProjeSayisi', 'sevkEdilmisProjeSayisi', 'toplamProjeSayisi','projeler', 'notifications'));
-    }
+        $okunmamis = $request->user()->unreadNotifications()->latest()->get();
 
-   public function index()
-    {
-        return view('admin.include.proje_ekle');
+        return view('admin.include.home', [
+            'surecBildirimleri' => $okunmamis->where('type', SurecIlerlemeBildirimi::class),
+            'bahsedilmeler' => $okunmamis->where('type', MentionNotification::class),
+            'projeSayilari' => Project::query()
+                ->toBase()
+                ->selectRaw('durum, count(*) as toplam')
+                ->groupBy('durum')
+                ->pluck('toplam', 'durum'),
+            'durumlar' => ProjeDurumu::cases(),
+        ]);
     }
 }

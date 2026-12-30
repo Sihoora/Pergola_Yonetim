@@ -8,11 +8,13 @@
 .env.backup
 .env.production
 .phpunit.result.cache
+/.phpunit.cache
+auth.json
+error_log
+*.log
+npm-debug.log
 Homestead.json
 Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
 /.fleet
 /.idea
 /.vscode

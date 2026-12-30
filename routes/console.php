@@ -1,22 +1,19 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
+use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
-use App\Events\MessageSent;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Log;
 
-/*
-|--------------------------------------------------------------------------
-| Console Routes
-|--------------------------------------------------------------------------
-|
-| This file is where you may define all of your Closure based console
-| commands. Each Closure is bound to a command instance allowing a
-| simple approach to interacting with each command's IO methods.
-|
-*/
+Artisan::command('kullanici:yonetici {email}', function (string $email) {
+    $user = User::firstWhere('email', $email);
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+    if (! $user) {
+        $this->error('Bu e-posta ile kayıtlı kullanıcı bulunamadı.');
+
+        return 1;
+    }
+
+    $user->syncRoles('Admin');
+    $this->info("{$user->name} artık yönetici.");
+
+    return 0;
+})->purpose('Kayıtlı bir kullanıcıyı yönetici yapar');

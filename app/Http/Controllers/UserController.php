@@ -5,27 +5,31 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Traits\HasRoles;
-use Spatie\Permission\Traits\HasPermissions;
 
 class UserController extends Controller
 {
-    //
     public function index()
     {
-        $users = User::all();
-        $roles = Role::all();
-        return view('admin.include.index', compact('users', 'roles'));
+        return view('admin.include.index', [
+            'users' => User::with('roles')->orderBy('name')->get(),
+            'roles' => Role::orderBy('name')->get(),
+        ]);
     }
 
     public function assignRole(Request $request, User $user)
     {
-        $role = Role::find($request->role_id);
-        if ($role) {
-            $user->syncRoles([$role->name]);
-            return redirect()->back()->with('success', 'Rol başarıyla atandı.');
+        $veri = $request->validate(['role_id' => ['required', 'integer', 'exists:roles,id']]);
+        $rol = Role::findById($veri['role_id'], 'web');
+
+        // Sistemde yönetici kalmazsa kimse rol atayamaz
+        $sonYonetici = $user->hasRole('Admin') && User::role('Admin')->count() === 1;
+
+        if ($sonYonetici && $rol->name !== 'Admin') {
+            return back()->with('error', 'Son yöneticinin rolü değiştirilemez.');
         }
-        return redirect()->back()->with('error', 'Geçersiz rol.');
+
+        $user->syncRoles($rol);
+
+        return back()->with('success', 'Rol başarıyla atandı.');
     }
 }

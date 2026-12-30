@@ -1,9 +1,1 @@
-import './bootstrap';
-
-import 'laravel-echo';
-
-
-
-
-
-
+import './echo';

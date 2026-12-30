@@ -2,35 +2,24 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Schema;
-use Livewire\Livewire;
-use App\Http\Livewire\ChatComponent;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     *
-     * @return void
-     */
-    public function register()
+    public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     *
-     * @return void
-     */
-    public function boot()
+    public function boot(): void
     {
-        Schema::defaultStringLength(191);
+        // Geliştirme ortamında gereksiz sorguları (N+1) hata olarak göster
+        Model::preventLazyLoading($this->app->environment('local', 'testing'));
 
-        Livewire::component('chat-component', ChatComponent::class);
-
+        // Pulse ekranını yalnızca yönetici görebilir
+        Gate::define('viewPulse', fn (User $user) => $user->can('access admin area'));
     }
-
-
 }

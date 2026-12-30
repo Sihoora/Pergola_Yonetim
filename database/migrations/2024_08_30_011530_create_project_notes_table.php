@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('proje_id');
             $table->string('surec'); // Süreç aşamaları
-            $table->text('not');    
+            $table->text('not');
             $table->boolean('checked')->default(false); // Checkbox için
             $table->timestamps();
-    
+
             $table->foreign('proje_id')->references('id')->on('proje_ekle')->onDelete('cascade');
         });
     }

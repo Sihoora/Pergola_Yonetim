@@ -1,175 +1,76 @@
+@php
+    $menuler = [
+        ['baslik' => 'İmalat Menüsü', 'ikon' => 'fas fa-industry', 'linkler' => [
+            ['rota' => 'proje_ekle', 'ad' => 'Yeni Proje Oluştur', 'ikon' => 'fas fa-plus-circle'],
+            ['rota' => 'proje-liste', 'ad' => 'Proje Yönetim', 'ikon' => 'fas fa-list-ul'],
+        ]],
+        ['baslik' => 'Sipariş Menüsü', 'ikon' => 'fas fa-box-open', 'linkler' => [
+            ['rota' => 'order-create', 'ad' => 'Satın Alma', 'ikon' => 'fas fa-plus-circle', 'izin' => 'create orders'],
+            ['rota' => 'order.list', 'ad' => 'Sipariş Yönetim', 'ikon' => 'fas fa-list-ul'],
+        ]],
+        ['baslik' => 'Firma Menüsü', 'ikon' => 'fas fa-building', 'linkler' => [
+            ['rota' => 'company-create', 'ad' => 'Firma Oluştur', 'ikon' => 'fas fa-plus-circle'],
+            ['rota' => 'company.list', 'ad' => 'Firma Yönetim', 'ikon' => 'fas fa-list-ul'],
+        ]],
+        ['baslik' => 'İletişim', 'ikon' => 'fas fa-comments', 'linkler' => [
+            ['rota' => 'chat.index', 'ad' => 'Sohbet Odası', 'ikon' => 'fas fa-comment-dots'],
+        ]],
+        ['baslik' => 'Ayarlar', 'ikon' => 'fas fa-user-cog', 'linkler' => [
+            ['rota' => 'users.index', 'ad' => 'Kullanıcılar ve Roller', 'ikon' => 'fas fa-users-cog', 'izin' => 'access admin area'],
+            ['rota' => 'profile.show', 'ad' => 'Profilim', 'ikon' => 'fas fa-user'],
+        ]],
+    ];
+@endphp
 
-  @section('css')
-
-  @endsection
-  
-  <!-- Main Sidebar Container -->
-  <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <!-- Brand Logo -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
     <a href="{{ route('dashboard') }}" class="brand-link">
-      <img src="#" alt="Pergola logo" href="{{ route('dashboard') }}"
-           style="width: 450px; height: auto; max-width: 100%;">
+        <img src="{{ asset('admin/dist/img/LOGO.jpg') }}" alt="Pergola" class="brand-logo mx-auto">
     </a>
 
-    <!-- Sidebar -->
     <div class="sidebar">
-      <!-- Sidebar user panel (optional) -->
-      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-        <div class="image">
-          <img src="#" style="width: 50px; height: auto; max-width: 100%;" alt="User Image">
-        </div>
-        <div class="info d-flex align-items-center">
-          <a class="d-block">{{ Auth::user()->name }}</a>
-        </div>
-      </div>
-
-      <!-- Sidebar Menu -->
-      <nav class="mt-2">
-      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-        
-      <li class="nav-item has-treeview">
-          <a href="#" class="nav-link active" style="padding-left: 15px;">
-            <i class="nav-icon bi bi-buildings" style="padding-left: 0px;"></i>
-            <p>
-              İmalat Menüsü----
-              <i class="right fas fa-angle-left"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="{{ route('proje_ekle') }}" class="nav-link ">
-                <i class="fa fa-plus-circle nav-icon"></i>
-                <p>Yeni Proje/Sipariş Oluştur</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="{{route('proje-liste')}}" class="nav-link">
-                <i class="fa fa-list-ul nav-icon"></i>
-                <p>Proje Yönetim</p>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <div class="user-menu mt-auto">
-        <li class="nav-item has-treeview">
-            <a href="#" class="nav-link active">
-              <i class="nav-icon bi bi-box-seam"></i>
-              <p style="margin-left: 12px;">
-                 Sipariş Menüsü
-                <i class="right fas fa-angle-left"></i>
-              </p>
-            </a>
-            <ul class="nav nav-treeview" >
-                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                    <li class="nav-item">
-                  <a href="{{route('order-create')}}" class="nav-link">
-                    <i class="fa fa-plus-circle nav-icon"></i>
-                    <p>Satın Alma</p>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a href="{{route('order.list')}}" class="nav-link">
-                    <i class="fa fa-list-ul nav-icon"></i>
-                    <p>Sipariş Yönetim</p>
-                  </a>
-                </li>
-                </ul>
-            </ul>
-          </li>
-        </div>
-
-
-        <div class="user-menu mt-auto">
-          <li class="nav-item has-treeview">
-              <a href="#" class="nav-link active">
-                <i class="nav-icon bi bi-building-add"></i>
-                <p style="margin-left: 12px;">
-                   Firma Menüsü
-                  <i class="right fas fa-angle-left"></i>
-                </p>
-              </a>
-              <ul class="nav nav-treeview" >
-                  <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                      <li class="nav-item">
-                    <a href="{{route('company-create')}}" class="nav-link">
-                      <i class="fa fa-plus-circle nav-icon"></i>
-                      <p>Firma Oluştur</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="{{route('company.list')}}" class="nav-link">
-                      <i class="fa fa-list-ul nav-icon"></i>
-                      <p>Firma Yönetim</p>
-                    </a>
-                  </li>
-                  </ul>
-              </ul>
-            </li>
-          </div>
-
-          <div class="user-menu mt-auto">
-            <li class="nav-item has-treeview">
-                <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-chat-square-quote"></i>
-                  <p style="margin-left: 12px;">
-                     İletişim
-                    <i class="right fas fa-angle-left"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview" >
-                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                        <li class="nav-item">
-                      <a href="{{route('chat.index')}}" class="nav-link">
-                        <i class="bi bi-chat-square-dots-fill nav-icon"></i>
-                        <p>Sohbet Odası</p>
-                      </a>
-                    </li>
-                    </ul>
-                </ul>
-              </li>
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+            <div class="image">
+                <i class="fas fa-user-circle fa-2x text-light"></i>
             </div>
-
-        <div class="user-menu mt-auto">
-        <li class="nav-item has-treeview">
-            <a href="#" class="nav-link active">
-              <i class="nav-icon bi bi-person-gear"></i>
-              <p style="margin-left: 12px;">
-                 Profil Ayarları
-                <i class="right fas fa-angle-left"></i>
-              </p>
-            </a>
-            <ul class="nav nav-treeview" >
-                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                  <li class="nav-item">
-                    <a href="{{route('users.index')}}" class="nav-link">
-                      <i class="fa fa-list-ul nav-icon"></i>
-                      <p>Yönetim Paneli</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <form method="POST" action="{{ route('logout') }}">
-                      @csrf
-                      <a href="{{ route('logout') }}" class="nav-link logout" onclick="event.preventDefault(); this.closest('form').submit();">
-                        <i class="nav-icon fas fa-sign-out-alt"></i>
-                        <p>Çıkış Yap</p>
-                      </a>
-                    </form>
-                  </li>
-                </ul>
-            </ul>
-          </li>
+            <div class="info">
+                <span class="d-block text-light">{{ auth()->user()->name }}</span>
+                <small class="text-muted">{{ auth()->user()->roles->pluck('name')->join(', ') }}</small>
+            </div>
         </div>
 
+        <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                @foreach ($menuler as $menu)
+                    @php $acik = request()->routeIs(array_column($menu['linkler'], 'rota')); @endphp
+                    <li class="nav-item has-treeview {{ $acik ? 'menu-open' : '' }}">
+                        <a href="#" class="nav-link {{ $acik ? 'active' : '' }}">
+                            <i class="nav-icon {{ $menu['ikon'] }}"></i>
+                            <p>{{ $menu['baslik'] }} <i class="right fas fa-angle-left"></i></p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            @foreach ($menu['linkler'] as $link)
+                                @continue(isset($link['izin']) && ! auth()->user()->can($link['izin']))
+                                <li class="nav-item">
+                                    <a href="{{ route($link['rota']) }}" class="nav-link {{ request()->routeIs($link['rota']) ? 'active' : '' }}">
+                                        <i class="nav-icon {{ $link['ikon'] }}"></i>
+                                        <p>{{ $link['ad'] }}</p>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
+                @endforeach
 
-      </ul>
-    </nav>
-      <!-- /.sidebar-menu -->
+                <li class="nav-item">
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="nav-link btn btn-link text-left w-100">
+                            <i class="nav-icon fas fa-sign-out-alt"></i>
+                            <p>Çıkış Yap</p>
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
     </div>
-    <!-- /.sidebar -->
-
-    @section('js')
-    
-    <script src="{{ asset('admin') }}/dist/js/menu.js"></script>
-    
-    @endsection
+</aside>

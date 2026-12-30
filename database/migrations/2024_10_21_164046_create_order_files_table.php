@@ -4,25 +4,22 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateOrderFilesTable extends Migration
+return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::create('order_files', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('order_id'); // Order ile ilişkili
+            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
             $table->string('file_name');
             $table->string('file_path');
             $table->string('file_type');
             $table->timestamps();
-
-            // Foreign key constraint
-            $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');
         });
     }
 
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('order_files');
     }
-}
+};

@@ -3,52 +3,28 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
-
+use Spatie\Permission\Models\Role;
 
 class RolePermissionSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
-     *
-     * @return void
+     * Rolleri ve izinleri oluşturur. Tekrar çalıştırılabilir.
      */
-    public function run()
+    public function run(): void
     {
-        
-        // 
-
-          // İzinleri oluştur
-          $permissions = [
-            'view projects',
-            'create orders',
-            'access admin area',
-            'production order',
-
+        $roller = [
+            'Admin' => ['view projects', 'create orders', 'production order', 'access admin area'],
+            'Çizimci' => ['view projects', 'create orders', 'production order'],
+            'Personel' => ['create orders'],
         ];
 
-        foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+        foreach ($roller as $rol => $izinler) {
+            foreach ($izinler as $izin) {
+                Permission::findOrCreate($izin);
+            }
+
+            Role::findOrCreate($rol)->syncPermissions($izinler);
         }
-
-        // Rolleri oluştur
-        $adminRole = Role::create(['name' => 'Admin']);
-        $cizimciRole = Role::create(['name' => 'Çizimci']);
-        $personelRole = Role::create(['name' => 'Personel']);
-
-        // Admin tüm izinlere sahip olacak
-        $adminRole->givePermissionTo(Permission::all());
-
-        // Çizimci 'sipariş oluştur' ve 'imalat projelerini görüntüleme' izinlerine sahip olacak
-        $cizimciRole->givePermissionTo(['view projects', 'create orders', 'production order']);
-
-        // Personel sadece 'sipariş oluştur' iznine sahip olacak
-        $personelRole->givePermissionTo('create orders');
     }
-
-
-
-
-    
 }

@@ -6,31 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
-        //
         Schema::create('proje_surec_tarihleri', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('proje_id');
+            $table->foreignId('proje_id')->constrained('proje_ekle')->cascadeOnDelete();
             $table->string('surec');
             $table->timestamp('tarih');
-            $table->foreign('proje_id')->references('id')->on('proje_ekle')->onDelete('cascade');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
-        //
+        Schema::dropIfExists('proje_surec_tarihleri');
     }
 };

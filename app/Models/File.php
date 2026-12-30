@@ -2,26 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\DiskteDosyasiVar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Project;
-use App\Models\Order;
 
 class File extends Model
 {
-    use HasFactory;
+    use DiskteDosyasiVar;
 
-    protected $fillable = [
-        'proje_id',
-        'file_name',
-        'file_path',
-    ];
+    protected $fillable = ['proje_id', 'file_name', 'file_path', 'file_type'];
 
-    public function proje()
+    public function proje(): BelongsTo
     {
         return $this->belongsTo(Project::class, 'proje_id');
     }
-
-
 }

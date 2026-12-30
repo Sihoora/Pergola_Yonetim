@@ -6,29 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
         Schema::create('proje_ekle', function (Blueprint $table) {
             $table->id();
-            $table->integer('proje_kodu');
+            $table->string('proje_kodu'); // sıra - yıl - 00
             $table->string('proje_adi');
             $table->string('musteri');
             $table->date('teslim_tarihi');
-            $table->timestamps(); // created_at ve updated_at sütunları otomatik olarak eklenir.
+            $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('proje_ekle');
     }

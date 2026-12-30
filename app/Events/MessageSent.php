@@ -1,40 +1,32 @@
 <?php
+
 namespace App\Events;
 
 use App\Models\ChatMessage;
-use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
-use Illuminate\Queue\SerializesModels;
 
 class MessageSent implements ShouldBroadcastNow
 {
-    use Dispatchable, InteractsWithSockets, SerializesModels;
+    use Dispatchable, InteractsWithSockets;
 
-    public $messageData;
-
-    public function __construct(ChatMessage $message)
+    public function __construct(private ChatMessage $message)
     {
-        // Sadece gerekli verileri primitive tiplerle gönderelim
-        $this->messageData = [
-            'id' => $message->id,
-            'message' => $message->message,
-            'user_id' => $message->user_id,
-            'user_name' => $message->user->name,
-            'created_at' => $message->created_at->toDateTimeString()
-        ];
+        //
     }
 
-    public function broadcastOn()
+    public function broadcastOn(): PrivateChannel
     {
-        return new Channel('chat');
+        return new PrivateChannel('chat');
     }
 
-    public function broadcastWith()
+    /**
+     * Mesajın içeriği gönderilmez, sohbet ekranı bunu alınca listeyi yeniler.
+     */
+    public function broadcastWith(): array
     {
-        return [
-            'message' => $this->messageData
-        ];
+        return ['id' => $this->message->id];
     }
 }

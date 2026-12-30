@@ -2,22 +2,18 @@
 
 namespace App\Models;
 
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\DiskteDosyasiVar;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Order;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderFile extends Model
 {
-    use HasFactory;
+    use DiskteDosyasiVar;
 
     protected $fillable = ['order_id', 'file_name', 'file_path', 'file_type'];
 
-    // Order ile ilişkilendirme
-    public function order()
+    public function order(): BelongsTo
     {
-        return $this->belongsTo(Order::class, 'order_id');  // belongsTo ilişkisinin ismi 'order'
+        return $this->belongsTo(Order::class);
     }
-
-    
 }

@@ -1,3 +1,3 @@
 <a href="/">
-        <img class="logo-img" src="#" style="width: 450px; height: auto; max-width: 100%;">
+    <img src="{{ asset('admin/dist/img/Login_Logo.png') }}" alt="Pergola" style="width: 360px; max-width: 100%; height: auto;">
 </a>

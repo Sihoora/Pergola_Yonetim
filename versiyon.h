@@ -53,3 +53,20 @@
     * - Sohbet uygulaması için gerekli olan API'lar yazıldı.
 
  */
+
+/* 
+    * v1.0.0
+    * 30-12-2026
+    * 
+    * Versiyon Aciklamasi:
+    * - Laravel 13, Livewire 4 ve PHP 8.4 sürümlerine geçildi.
+    * - Aşamaya göre ilgili role ve projeyi oluşturana e-posta ve panel bildirimi eklendi.
+    * - Aşama ilerletmek için dosya yükleme zorunluluğu getirildi.
+    * - Siparişler projelere bağlandı.
+    * - Rol atama yalnızca yöneticilere açıldı, rolü olmayan kullanıcılar onay bekler hale getirildi.
+    * - Sipariş detayında dosya ve süreç işlemlerinin yanlış siparişe yazılması düzeltildi.
+    * - Sekiz ürün grubunun tamamı için ürün formu eklendi.
+    * - PDF çıktısı düzeltildi, Türkçe karakter desteği eklendi.
+    * - Kaydı bulunan kullanıcı silinince proje ve siparişlerin de silinmesi engellendi.
+    * - Veritabanı kurulumu sıfırdan çalışır hale getirildi, testler eklendi.
+ */
